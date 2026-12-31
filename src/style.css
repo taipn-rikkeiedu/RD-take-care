@@ -1,0 +1,682 @@
+:root {
+    --nen: #eef3f1;
+    --the: #fff;
+    --o: #f4f7f6;
+    --chu: #20302f;
+    --mo: #5b6b69;
+    --chinh: #2f6f73;
+    --nhat: #e1efed;
+    --do: #a8433f;
+    --do-nhat: #fbeceb;
+    --vang: #7a5a12;
+    --vang-nhat: #fbf1d9;
+    --vach: #8fbdb5;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+[hidden] {
+    display: none !important;
+}
+body {
+    background: var(--nen);
+    color: var(--chu);
+    font: 400 14.5px/1.5 "Lexend Variable", system-ui, sans-serif;
+}
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #c3d0cd transparent;
+}
+button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 10px;
+}
+button:disabled {
+    cursor: not-allowed;
+}
+:focus-visible {
+    outline: 2px solid var(--chinh);
+    outline-offset: 1px;
+}
+h1 {
+    font-size: 19px;
+}
+h2 {
+    font-size: 17px;
+}
+h3 {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--mo);
+}
+b,
+strong,
+h1,
+h2 {
+    font-weight: 600;
+}
+ul {
+    list-style: none;
+    padding: 0;
+}
+small {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--mo);
+}
+.muted {
+    color: var(--mo);
+}
+.good {
+    color: var(--chinh);
+}
+.bad {
+    color: var(--do);
+}
+.scroll {
+    overflow-y: auto;
+    min-height: 0;
+    flex: 1;
+}
+
+/* Bố cục: hàng chờ bên trái, một sinh viên bên phải */
+.desk {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 14px;
+    height: 100dvh;
+    padding: 14px;
+}
+nav,
+.card {
+    background: var(--the);
+    border-radius: 18px;
+}
+nav {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+nav > header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 8px;
+    padding: 18px 18px 10px;
+}
+nav > header span {
+    color: var(--mo);
+    font-size: 13px;
+}
+nav > header :is(progress, input) {
+    grid-column: 1 / -1;
+}
+progress,
+meter {
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--nen);
+    overflow: hidden;
+}
+::-webkit-progress-bar,
+::-webkit-meter-bar {
+    background: var(--nen);
+    border: 0;
+    border-radius: 6px;
+}
+::-webkit-progress-value,
+::-webkit-meter-optimum-value {
+    background: var(--chinh);
+    border-radius: 6px;
+}
+::-moz-progress-bar,
+::-moz-meter-bar {
+    background: var(--chinh);
+}
+nav .scroll {
+    padding: 0 10px 10px;
+}
+nav .scroll > h2,
+nav .scroll > p,
+nav summary {
+    padding: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mo);
+}
+summary {
+    cursor: pointer;
+    border-radius: 10px;
+}
+.row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1px 8px;
+    width: 100%;
+    padding: 8px 10px;
+    text-align: left;
+}
+.row:hover {
+    background: var(--o);
+}
+.row[aria-current="true"] {
+    background: var(--nhat);
+}
+.row small {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.row small.bad {
+    color: var(--do);
+}
+.pill {
+    display: inline-block;
+    padding: 1px 9px;
+    border-radius: 99px;
+    background: var(--nen);
+    color: var(--mo);
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.pill.red {
+    background: var(--do-nhat);
+    color: var(--do);
+}
+.pill.amber {
+    background: var(--vang-nhat);
+    color: var(--vang);
+}
+.pill.green {
+    background: var(--nhat);
+    color: var(--chinh);
+}
+nav > footer {
+    display: grid;
+    grid-template-columns: 1fr auto 0.8fr;
+    gap: 2px;
+    padding: 8px 8px 12px;
+    border-top: 1px solid var(--nen);
+}
+nav > footer > button {
+    padding: 9px 5px;
+    font-size: 13px;
+    white-space: nowrap;
+    font-weight: 500;
+}
+nav > footer > button:hover {
+    background: var(--nhat);
+}
+nav > footer em {
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 99px;
+    background: var(--do);
+    color: #fff;
+    font-size: 12px;
+    font-style: normal;
+}
+nav > footer p {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--mo);
+}
+
+/* Nút */
+.main {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--chinh);
+    color: #fff;
+    font-weight: 600;
+}
+.main:hover {
+    filter: brightness(0.92);
+}
+.main.danger {
+    background: var(--do);
+}
+.main:disabled {
+    background: #d9e0de;
+    color: var(--mo);
+    filter: none;
+}
+.main.sticky {
+    position: sticky;
+    bottom: 0;
+}
+.soft {
+    padding: 8px 14px;
+    background: var(--o);
+    font-weight: 500;
+}
+.soft:hover,
+.soft[aria-pressed="true"] {
+    background: var(--nhat);
+}
+.soft.bad:hover {
+    background: var(--do-nhat);
+}
+.soft:disabled {
+    opacity: 0.55;
+}
+.wide {
+    width: 100%;
+    margin: 4px 0;
+    text-align: left;
+}
+nav .wide {
+    background: var(--vang-nhat);
+    color: var(--vang);
+    text-align: center;
+}
+.link {
+    padding: 4px 6px;
+    color: var(--chinh);
+    font-weight: 500;
+}
+.link:hover {
+    background: var(--nhat);
+}
+.link.bad {
+    color: var(--do);
+}
+
+/* Một sinh viên */
+main {
+    min-width: 0;
+    min-height: 0;
+}
+.back {
+    display: none;
+}
+article {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+}
+.card {
+    padding: 14px 20px;
+}
+article > header {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+}
+article > header h2 {
+    font-size: 22px;
+    line-height: 1.25;
+}
+.top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 20px;
+}
+.actions,
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.links {
+    margin-left: -6px;
+}
+.story {
+    flex: 1 1 340px;
+}
+.story strong {
+    display: block;
+}
+.card.courses {
+    padding: 6px;
+}
+.course {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 110px;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 8px 14px;
+    border-radius: 13px;
+    text-align: left;
+}
+.course:hover {
+    background: var(--o);
+}
+.course[aria-pressed="true"] {
+    background: var(--nhat);
+}
+.course small {
+    display: block;
+}
+.course > :last-child {
+    text-align: right;
+    font-weight: 500;
+}
+.marks {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 22px;
+}
+.marks i {
+    width: 6px;
+    height: 8px;
+    border-radius: 3px;
+    background: var(--vach);
+}
+.marks i.x {
+    height: 22px;
+    background: var(--do);
+}
+.work {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+}
+.tabs {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+.choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 4px;
+    border-radius: 13px;
+    background: var(--nen);
+}
+.choice > * {
+    flex: 1 1 auto;
+}
+.choice button,
+.choice label span {
+    display: block;
+    padding: 7px 14px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--mo);
+    white-space: nowrap;
+    cursor: pointer;
+}
+.choice button[aria-pressed="true"],
+.choice input:checked + span {
+    background: #fff;
+    color: var(--chinh);
+}
+.choice input {
+    position: absolute;
+    opacity: 0;
+}
+.choice input:focus-visible + span {
+    outline: 2px solid var(--chinh);
+}
+.hint {
+    padding: 0 16px;
+    white-space: nowrap;
+    background: var(--vang-nhat);
+    color: var(--vang);
+    font-weight: 500;
+}
+.two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 14px 30px;
+}
+.two > div {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 7px;
+}
+.two > div > :is(.box, .say, .warn) {
+    width: 100%;
+}
+.say {
+    padding: 13px 16px;
+    border-radius: 13px;
+    background: var(--nhat);
+    font-size: 15.5px;
+    font-weight: 500;
+}
+.dots {
+    list-style: disc;
+    padding-left: 22px;
+}
+.box,
+.warn {
+    padding: 10px 14px;
+    border-radius: 13px;
+    background: var(--o);
+}
+.box > small:first-child {
+    display: block;
+}
+.warn {
+    background: var(--do-nhat);
+    color: var(--do);
+}
+.warn h3 {
+    color: inherit;
+}
+details.box summary {
+    font-weight: 500;
+}
+details.box p {
+    padding-top: 5px;
+}
+.foot {
+    display: flex;
+    gap: 10px;
+}
+.foot > * {
+    flex: 1;
+}
+.miss {
+    background: var(--nen);
+    border-radius: 12px;
+    font-weight: 600;
+}
+.miss:hover {
+    filter: brightness(0.96);
+}
+
+/* Cửa sổ và biểu mẫu */
+dialog {
+    width: min(560px, calc(100vw - 24px));
+    max-height: min(720px, calc(100dvh - 24px));
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    color: inherit;
+}
+dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+dialog::backdrop {
+    background: rgb(32 48 47 / 0.38);
+}
+dialog > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 14px 8px 22px;
+}
+.close {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+    line-height: 1;
+}
+.close:hover {
+    background: var(--o);
+}
+.body {
+    display: grid;
+    gap: 11px;
+    padding: 4px 22px 22px;
+    overflow-y: auto;
+}
+form {
+    display: grid;
+    gap: 14px;
+}
+form.box {
+    gap: 8px;
+}
+form > label,
+legend {
+    font-weight: 600;
+}
+fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+legend {
+    padding: 0 0 5px;
+}
+:is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: var(--o);
+    font-weight: 400;
+}
+form > label :is(input, select, textarea) {
+    margin-top: 5px;
+}
+textarea {
+    resize: vertical;
+}
+::placeholder {
+    color: #6b7a78;
+}
+.check {
+    display: flex;
+    gap: 10px;
+    padding: 4px 0;
+    cursor: pointer;
+    font-weight: 400;
+}
+.check.box {
+    padding: 10px 14px;
+}
+.check input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: var(--chinh);
+}
+.check:has(input:checked).box {
+    background: var(--nhat);
+}
+.check:has(input:disabled) {
+    cursor: not-allowed;
+    color: var(--mo);
+}
+.outcomes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+}
+.inline {
+    display: flex;
+    gap: 8px;
+}
+.inline input {
+    background: #fff;
+}
+.stat {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 14px;
+}
+.stat meter {
+    grid-column: 1 / -1;
+}
+.toast {
+    position: fixed;
+    left: 50%;
+    top: auto;
+    right: auto;
+    bottom: 26px;
+    translate: -50%;
+    border: 0;
+    max-width: calc(100vw - 32px);
+    padding: 11px 20px;
+    border-radius: 13px;
+    background: var(--chu);
+    color: #fff;
+}
+
+/* Điện thoại: xem lần lượt hàng chờ rồi tới sinh viên */
+@media (max-width: 900px) {
+    .desk {
+        display: block;
+        height: auto;
+        padding: 10px;
+    }
+    .desk.picked > nav,
+    .desk:not(.picked) > main {
+        display: none;
+    }
+    .back {
+        display: block;
+        margin-bottom: 6px;
+    }
+    .scroll {
+        overflow: visible;
+    }
+    .card {
+        padding: 14px;
+    }
+    .course {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 10px;
+        padding: 9px 10px;
+    }
+    .marks {
+        grid-row: 2;
+    }
+    .choice button {
+        padding: 8px 7px;
+        font-size: 13px;
+    }
+    .foot {
+        position: sticky;
+        bottom: 0;
+        padding: 10px 0 4px;
+        background: #fff;
+    }
+}
